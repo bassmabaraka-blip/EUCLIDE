@@ -1,0 +1,49 @@
+#include <stdio.h>
+
+// Fonction pour calculer le PGCD (Algorithme d’Euclide)
+int pgcd(int a, int b) {
+    int r;
+    while (b != 0) {
+        r = a % b;
+        a = b;
+        b = r;
+    }
+    return a;
+}
+
+// Algorithme d’Euclide étendu
+int euclide_etendu(int a, int b, int *x, int *y) {
+    if (b == 0) {
+        *x = 1;
+        *y = 0;
+        return a;
+    }
+    int x1, y1;
+    int d = euclide_etendu(b, a % b, &x1, &y1);
+    *x = y1;
+    *y = x1 - (a / b) * y1;
+    return d;
+}
+
+int main() {
+    int a, b, c;
+    printf("Entrer a, b et c : ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    int x0, y0;
+    int d = euclide_etendu(a, b, &x0, &y0);
+
+    if (c % d != 0) {
+        printf("Pas de solution entiere.\n");
+    } else {
+        printf("Il existe des solutions entieres.\n");
+        int xp = x0 * (c / d);
+        int yp = y0 * (c / d);
+
+        printf("Solution particuliere : x = %d, y = %d\n", xp, yp);
+        printf("Solution generale : x = %d + %d*k, y = %d - %d*k, k ∈ Z\n",
+               xp, b / d, yp, a / d);
+    }
+
+    return 0;
+}
